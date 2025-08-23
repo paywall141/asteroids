@@ -1,5 +1,6 @@
 import pygame
 from constants import *
+from asteroidfield import *
 from player import Player
 
 
@@ -15,14 +16,19 @@ def main():
     fps_clock = pygame.time.Clock()
     dt = 0 
 
-
-    print("...creating meta containers")
+    # --- Sprite groups ---
     updatable_group = pygame.sprite.Group()
     drawable_group = pygame.sprite.Group()
-    Player.containers = (updatable_group, drawable_group)
+    asteroid_group = pygame.sprite.Group()
 
-    print("...creating player")
+    # --- Container assignments ---
+    Player.containers = (updatable_group, drawable_group)
+    Asteroid.containers = (asteroid_group, updatable_group, drawable_group)
+    AsteroidField.containers = (updatable_group)
+
+    # --- Game objects ---
     new_player = Player(SCREEN_WIDTH/2 , SCREEN_HEIGHT/2)
+    new_asteroid_field = AsteroidField()
 
 
     print("...starting game loop")
@@ -38,8 +44,6 @@ def main():
             drawable.draw(screen)
         
         pygame.display.flip()
-
-        # set framerate to 60 fps
         dt = fps_clock.tick(60)/1000
 
 
