@@ -15,6 +15,12 @@ def main():
     fps_clock = pygame.time.Clock()
     dt = 0 
 
+
+    print("...creating meta containers")
+    updatable_group = pygame.sprite.Group()
+    drawable_group = pygame.sprite.Group()
+    Player.containers = (updatable_group, drawable_group)
+
     print("...creating player")
     new_player = Player(SCREEN_WIDTH/2 , SCREEN_HEIGHT/2)
 
@@ -26,8 +32,10 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        new_player.update(dt)
-        new_player.draw(screen)
+        updatable_group.update(dt)
+        #  draw objects
+        for drawable in drawable_group:
+            drawable.draw(screen)
         
         pygame.display.flip()
 
