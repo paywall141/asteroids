@@ -39,6 +39,11 @@ def main():
                 return
         screen.fill("black")
         updatable_group.update(dt)
+        for rock in asteroid_group:
+            if rock.check_collision(new_player):
+                print("Game over!")
+                exit()    
+
         #  draw objects
         for drawable in drawable_group:
             drawable.draw(screen)
