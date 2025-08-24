@@ -47,7 +47,7 @@ def main():
                 exit()
             for shot in shot_group:
                 if rock.check_collision(shot):
-                    rock.kill()
+                    rock.split()
                     shot.kill()
 
 
