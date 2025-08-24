@@ -44,7 +44,12 @@ def main():
         for rock in asteroid_group:
             if rock.check_collision(new_player):
                 print("Game over!")
-                exit()    
+                exit()
+            for shot in shot_group:
+                if rock.check_collision(shot):
+                    rock.kill()
+                    shot.kill()
+
 
         #  draw objects
         for drawable in drawable_group:
