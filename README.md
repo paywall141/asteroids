@@ -1,0 +1,19 @@
+https://www.boot.dev/lessons/86dfaa2c-e367-4f37-91c0-b9e48cf5f0be
+
+Ideas for extending:
+- Add a scoring system
+- Implement multiple lives and respawning
+- Add an explosion effect for the asteroids
+- Add acceleration to the player movement
+- Make the objects wrap around the screen instead of - disappearing
+- Add a background image
+- Create different weapon types
+- Make the asteroids lumpy instead of perfectly round
+- Make the ship have a triangular hit box instead of a circular one
+- Add a shield power-up
+- Add a speed power-up
+- Add bombs that can be dropped
+
+Issues: 
+- asteroids wantering off screen are not handled and collect im memory
+- there is no reset functionality. game needs to exit every time.
